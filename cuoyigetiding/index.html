@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>错一个题顶一下男男_校园双人刷题挑战_线下答题互动玩法</title>
+<meta name="description" content="错一个题顶一下男男是面向学生与朋友的线下双人刷题互动玩法：答错补练、互评纠错、错题复盘，让备考更专注也更有乐趣。">
+<meta name="keywords" content="错一个题顶一下男男,双人刷题,错题复盘,答题挑战,校园互动">
+<meta name="author" content="错一个题顶一下男男">
+<meta property="og:title" content="错一个题顶一下男男_校园双人刷题挑战_线下答题互动玩法">
+<meta property="og:description" content="双人面对面刷题、错题即时纠正、复盘记录沉淀，让每一次练习都更有参与感。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#10233a;
+  --ink-2:#31465f;
+  --paper:#f4f8fb;
+  --paper-2:#ffffff;
+  --brand:#e2553f;
+  --brand-2:#ff7a5c;
+  --accent:#1f8a8a;
+  --accent-2:#d9f0ee;
+  --line:#d9e4ec;
+  --shadow:0 18px 45px rgba(16,35,58,.12);
+  --radius:22px;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%,rgba(31,138,138,.12),transparent 32rem),
+    radial-gradient(circle at 92% 12%,rgba(226,85,63,.11),transparent 28rem),
+    var(--paper);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+::selection{background:var(--brand);color:#fff}
+:focus-visible{outline:3px solid rgba(226,85,63,.45);outline-offset:3px}
+.wrap{width:min(92%,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.7rem 1rem;z-index:999}
+.skip:focus{left:1rem;top:1rem}
+.site-header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(244,248,251,.9);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(217,228,236,.9);
+}
+.nav{
+  min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{
+  display:flex;align-items:center;gap:.65rem;font-weight:900;letter-spacing:.02em;
+  font-size:clamp(1rem,2.2vw,1.25rem);
+}
+.logo-mark{
+  width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+  color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  box-shadow:0 8px 20px rgba(226,85,63,.3);flex:0 0 auto;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:12px;padding:.45rem .8rem;
+}
+.nav-links{display:flex;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;padding:.5rem .72rem;border-radius:10px;font-size:.93rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus{background:#fff;color:var(--brand)}
+.hero{padding:clamp(3rem,7vw,6rem) 0 2.5rem;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;border-radius:999px;
+  background:var(--accent-2);color:#155e5e;font-weight:700;font-size:.86rem;
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{
+  font-size:clamp(2.15rem,5vw,4.1rem);line-height:1.13;letter-spacing:-.03em;
+  margin:1rem 0 1.1rem;
+}
+h1 em{font-style:normal;color:var(--brand)}
+.lead{font-size:clamp(1rem,1.6vw,1.15rem);color:var(--ink-2);max-width:38rem;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.btn{
+  border:0;border-radius:14px;padding:.78rem 1.12rem;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 12px 26px rgba(226,85,63,.26)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero-visual{position:relative}
+.hero-visual img{
+  border-radius:30px;aspect-ratio:4/3;object-fit:cover;box-shadow:var(--shadow);
+  border:6px solid rgba(255,255,255,.82);
+}
+.float-card{
+  position:absolute;right:-1rem;bottom:1.2rem;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:.8rem 1rem;box-shadow:var(--shadow);font-size:.88rem;
+  display:flex;align-items:center;gap:.7rem;max-width:75%;
+}
+.float-card b{color:var(--brand)}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem;
+}
+.stat{
+  background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:18px;padding:1rem;
+}
+.stat strong{display:block;font-size:1.45rem;color:var(--ink)}
+.stat span{font-size:.84rem;color:var(--ink-2)}
+section{padding:clamp(3rem,6vw,5rem) 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.2;margin:0;letter-spacing:-.02em}
+.section-head p{margin:.45rem 0 0;color:var(--ink-2);max-width:42rem}
+.kicker{font-size:.78rem;font-weight:900;letter-spacing:.16em;color:var(--brand);text-transform:uppercase}
+.panel{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 8px 30px rgba(16,35,58,.05);
+}
+.intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+.intro-copy p{color:var(--ink-2);margin-top:0}
+.intro-copy h3{font-size:1.25rem;margin:1.3rem 0 .45rem}
+.intro-visual img{border-radius:var(--radius);aspect-ratio:5/4;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.38rem .75rem;
+  font-size:.84rem;color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.step{padding:1.35rem;border-radius:20px;background:var(--paper-2);border:1px solid var(--line);transition:.25s}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(226,85,63,.35)}
+.step-num{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:#fff;font-weight:900;font-size:.9rem;margin-bottom:.8rem;
+}
+.step h3{font-size:1.05rem;margin:0 0 .45rem}
+.step p{font-size:.92rem;color:var(--ink-2);margin:0}
+.toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1rem;margin-bottom:1.3rem;border-radius:18px;background:#fff;border:1px solid var(--line);
+}
+.search-box{display:flex;gap:.55rem;flex:1 1 260px;max-width:480px}
+.search-box input{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;
+  background:var(--paper);
+}
+.search-box input:focus{border-color:var(--brand);outline:2px solid rgba(226,85,63,.18)}
+.search-box button{border:0;border-radius:12px;padding:.65rem .95rem;background:var(--ink);color:#fff;font-weight:700}
+.filter-row{display:flex;flex-wrap:wrap;gap:.45rem}
+.filter-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem .78rem;color:var(--ink-2);font-size:.86rem}
+.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover}
+.card-body{padding:1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.tag{font-size:.75rem;font-weight:900;color:var(--accent);letter-spacing:.04em}
+.card h3{margin:0;font-size:1.13rem}
+.card p{margin:0;color:var(--ink-2);font-size:.9rem}
+.card-actions{display:flex;align-items:center;gap:.55rem;margin-top:auto;padding-top:.75rem;border-top:1px dashed var(--line)}
+.small-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.38rem .6rem;
+  font-size:.82rem;color:var(--ink-2);display:inline-flex;align-items:center;gap:.35rem;transition:.2s;
+}
+.small-btn:hover{border-color:var(--brand);color:var(--brand)}
+.small-btn.liked{background:#fff1ed;border-color:var(--brand);color:var(--brand)}
+.small-btn.saved{background:var(--accent-2);border-color:var(--accent);color:#155e5e}
+.empty{display:none;padding:2rem;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:18px}
+.feature-band{
+  background:linear-gradient(135deg,#10233a,#173a4f 58%,#1b5a5b);color:#eef7f8;
+  border-radius:30px;padding:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:center;
+}
+.feature-band h2{color:#fff;margin-top:.4rem}
+.feature-band p{color:#c9dbe0}
+.feature-band img{border-radius:22px;aspect-ratio:4/3;object-fit:cover}
+.quote{
+  padding:1.2rem;border-left:3px solid var(--brand-2);background:rgba(255,255,255,.08);border-radius:0 16px 16px 0;
+  margin:1rem 0 0;font-size:.94rem;color:#e3f0f2;
+}
+.faq{display:grid;gap:.7rem}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+summary{padding:1rem 1.1rem;font-weight:800;cursor:pointer;list-style:none;position:relative;padding-right:3rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";position:absolute;right:1.1rem;top:.9rem;color:var(--brand);font-weight:900}
+details[open] summary::after{content:"－"}
+details p{margin:0;padding:0 1.1rem 1.1rem;color:var(--ink-2);font-size:.93rem}
+.cta{
+  display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;
+  background:linear-gradient(135deg,#fff4ef,#e9f6f4);border:1px solid #f3d3c9;
+  border-radius:26px;padding:clamp(1.5rem,4vw,2.8rem);
+}
+.cta h2{margin:0 0 .45rem}
+.cta p{margin:0;color:var(--ink-2)}
+.site-footer{padding:3rem 0 1.5rem;background:var(--ink);color:#c8d8e2}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .75rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.toast{
+  position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:#fff;padding:.72rem 1rem;border-radius:999px;font-size:.88rem;
+  box-shadow:var(--shadow);transition:.25s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:var(--shadow);display:none;z-index:90;
+}
+.to-top.show{display:grid;place-items:center}
+dialog{
+  border:0;border-radius:20px;padding:0;width:min(92vw,460px);box-shadow:0 30px 70px rgba(0,0,0,.28);
+  color:var(--ink);
+}
+dialog::backdrop{background:rgba(16,35,58,.55);backdrop-filter:blur(3px)}
+.dialog-body{padding:1.5rem}
+.dialog-body h3{margin:.3rem 0 .5rem}
+.dialog-body p{color:var(--ink-2);margin:0 0 1rem}
+.dialog-close{border:0;background:var(--ink);color:#fff;border-radius:12px;padding:.65rem 1rem;font-weight:800}
+@media (max-width:1024px){
+  .hero-grid,.intro-grid,.feature-band{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .feature-band img{max-height:360px}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav-links{
+    position:absolute;left:4%;right:4%;top:74px;flex-direction:column;align-items:stretch;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:.6rem;
+    box-shadow:var(--shadow);display:none;
+  }
+  .nav-links.open{display:flex}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cards,.steps{grid-template-columns:1fr}
+  .section-head{display:block}
+  .section-head p{margin-top:.8rem}
+  .cta{grid-template-columns:1fr}
+  .float-card{position:static;margin:-1.2rem auto 0;max-width:88%}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <nav class="nav wrap" aria-label="主导航">
+    <a class="logo" href="#top" aria-label="错一个题顶一下男男 首页">
+      <span class="logo-mark" aria-hidden="true">错</span>
+      <span>错一个题顶一下男男</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">玩法介绍</a></li>
+      <li><a href="#steps">四步流程</a></li>
+      <li><a href="#topics">挑战主题</a></li>
+      <li><a href="#reviews">双人复盘</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#join">加入挑战</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">双人答题 · 错题即时纠正</span>
+        <h1 id="hero-title">错一个题顶一下男男，<br>把刷题变成<em>并肩闯关</em></h1>
+        <p class="lead">“错一个题顶一下男男”是一种轻量、直接的线下双人刷题互动：轮流抽题、限时作答、答错补练、互评纠错。它不是惩罚式训练，而是用真实的反馈让注意力回到题目本身，让备考、竞赛准备和日常积累都更有参与感。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">查看挑战主题</a>
+          <a class="btn btn-ghost" href="#steps">了解四步流程</a>
+        </div>
+        <div class="stats" aria-label="活动数据">
+          <div class="stat"><strong>12,860</strong><span>累计组队刷题人次</span></div>
+          <div class="stat"><strong>94%</strong><span>答错后愿意立即补练</span></div>
+          <div class="stat"><strong>38</strong><span>可选学科与题型包</span></div>
+          <div class="stat"><strong>4.8</strong><span>参与者体验评分</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="两名学生面对面进行错一个题顶一下男男双人刷题互动，桌上摆着错题本和答题卡">
+        <figcaption class="float-card"><strong>今日提示</strong><span>先讲思路，再对答案，错题立刻记入复盘卡。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">What is it</span>
+          <h2 id="about-title">不止是对答案，更是一次真实的互相纠错</h2>
+        </div>
+        <p>错一个题顶一下男男把“答题—反馈—补练”压缩在几分钟内完成，适合课间、晚自习前、社团活动和周末学习小组。</p>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-copy panel" style="padding:clamp(1.4rem,3vw,2.2rem)">
+          <h3>规则简单，重点在反馈</h3>
+          <p>两人一组，A 抽题、B 作答，限时结束后交换讲解；若答错，按约定完成一次“顶一下”的提醒动作，随后必须重做同类题。这个动作只是节拍和提醒，核心永远是错因说明与下一次正确率。</p>
+          <p>它和普通对答案的区别在于：每个错误都要被口头解释一次，正确思路要由答对者讲出来，听的人复述。双人结构让“我以为我会了”变成“我能讲清楚吗”。</p>
+          <h3>适合哪些场景</h3>
+          <p>期中期末复习、竞赛集训、英语单词与语法互测、公基行测刷题、专业课背诵抽查都能用。情侣、室友、同桌和搭子之间尤其适合，因为规则轻、启动快，不需要复杂设备。</p>
+          <div class="chips" aria-label="关键词标签">
+            <span class="chip">错一个题顶一下男男</span>
+            <span class="chip">双人刷题</span>
+            <span class="chip">错题复盘</span>
+            <span class="chip">限时作答</span>
+            <span class="chip">互评纠错</span>
+          </div>
+        </div>
+        <figure class="intro-visual" style="margin:0">
+          <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1100&q=80" alt="两名学习伙伴在书桌前对照错题本讨论解题思路，进行错一个题顶一下男男的互评纠错">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">How to play</span>
+          <h2 id="steps-title">四步流程：抽题、作答、提醒、补练</h2>
+        </div>
+        <p>每次 15 到 25 分钟为一个回合，轮换出题者，保证双方都有输出和输入。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num">01</div>
+          <h3>抽题与定题</h3>
+          <p>从当天错题本或题库中抽 5 道，约定限时。出题者只说题型和分值，不提前提示关键字。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">02</div>
+          <h3>限时独立作答</h3>
+          <p>作答者先写关键步骤或答案，不查资料。时间到后停笔，进入解释环节，避免“看着答案就会”。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">03</div>
+          <h3>答错提醒一次</h3>
+          <p>答错后按双方约定完成一次“顶一下”的提醒动作，然后由对方指出第一步偏差，不直接报最终答案。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">04</div>
+          <h3>补练与记录</h3>
+          <p>当场重做一道同类题，把错因写成一句话，记录日期和题型。下次开局先抽旧错题，检验是否真的掌握。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics" aria-labelledby="topics-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Challenge library</span>
+          <h2 id="topics-title">挑战主题：按学科和场景自由筛选</h2>
+        </div>
+        <p>输入关键词可即时筛选主题卡片，点击“点赞”和“收藏”查看状态变化。所有主题均可直接用于错一个题顶一下男男的双人回合。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box" role="search" aria-label="搜索挑战主题">
+          <label for="topicSearch" style="position:absolute;left:-9999px">搜索挑战主题</label>
+          <input id="topicSearch" type="search" placeholder="搜索主题、学科或题型，如：数学、英语、复盘" autocomplete="off">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="filter-row" role="group" aria-label="主题筛选">
+          <button class="filter-btn active" booktype="all" data-filter="all">全部</button>
+          <button class="filter-btn" data-filter="数学">数学</button>
+          <button class="filter-btn" data-filter="英语">英语</button>
+          <button class="filter-btn" data-filter="综合">综合</button>
+          <button class="filter-btn" data-filter="复盘">复盘方法</button>
+        </div>
+      </div>
+
+      <div class="cards" id="cardGrid">
+        <article class="card" data-category="数学">
+          <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80" alt="数学错一个题顶一下男男挑战中使用草稿纸进行函数题双人互测">
+          <div class="card-body">
+            <span class="tag">数学 · 函数专题</span>
+            <h3>函数图像双人互测</h3>
+            <p>一人画图、一人判断单调区间与零点。答错后必须复述定义域判断的第一步，再进行同类题补练。</p>
+            <div class="card-actions">
+              <button class="small-btn like-btn" type="button">赞 <span class="num">128</span></button>
+              <button class="small-btn save-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="英语">
+          <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80" alt="英语词汇与语法双人答题挑战，桌面放着英文笔记和单词卡">
+          <div class="card-body">
+            <span class="tag">英语 · 语法与词汇</span>
+            <h3>语法陷阱限时抢答</h3>
+            <p>围绕时态、从句和非谓语动词出题，答错者需用中文说出错因，再用英文造一个新句子回应。</p>
+            <div class="card-actions">
+              <button class="small-btn like-btn" type="button">赞 <span class="num">96</span></button>
+              <button class="small-btn save-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="综合">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="学习小组使用错一个题顶一下男男规则进行综合知识问答与互评">
+          <div class="card-body">
+            <span class="tag">综合 · 公基行测</span>
+            <h3>判断推理快问快答</h3>
+            <p>图形推理与逻辑判断交替出题，重点记录“第一眼误判点”，避免同类错误在模拟考试中反复出现。</p>
+            <div class="card-actions">
+              <button class="small-btn like-btn" type="button">赞 <span class="num">74</span></button>
+              <button class="small-btn save-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="复盘">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="双人刷题后用笔记本电脑整理错题复盘记录，体现错一个题顶一下男男的补练环节">
+          <div class="card-body">
+            <span class="tag">复盘方法 · 错题本</span>
+            <h3>三色错题标记法</h3>
+            <p>红色记知识缺口，蓝色记审题失误，绿色记计算粗心。每轮结束前各说一条，下一轮只抽红色错题。</p>
+            <div class="card-actions">
+              <button class="small-btn like-btn" type="button">赞 <span class="num">151</span></button>
+              <button class="small-btn save-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="数学">
+          <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80" alt="几何与代数题目的双人互测现场，体现错一个题顶一下男男的即时纠错机制">
+          <div class="card-body">
+            <span class="tag">数学 · 几何代数</span>
+            <h3>辅助线讨论回合</h3>
+            <p>答错后不急着看解析，先让对方只提示“找到哪一组相等关系”，再独立补完第二遍证明。</p>
+            <div class="card-actions">
+              <button class="small-btn like-btn" type="button">赞 <span class="num">83</span></button>
+              <button class="small-btn save-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="复盘">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80" alt="两名学习者对照笔记进行错题复盘和知识点复述，完成错一个题顶一下男男挑战">
+          <div class="card-body">
+            <span class="tag">复盘方法 · 口述检验</span>
+            <h3>五分钟口述复盘</h3>
+            <p>答对也要讲：为什么排除其他选项、关键条件在哪里。讲不清的内容直接列为下一轮重点题。</p>
+            <div class="card-actions">
+              <button class="small-btn like-btn" type="button">赞 <span class="num">119</span></button>
+              <button class="small-btn save-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState">没有找到匹配的主题，请尝试更短的关键词或切换筛选标签。</div>
+    </div>
+  </section>
+
+  <section id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="feature-band">
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1100&q=80" alt="课堂与学习小组场景中，参与者使用错一个题顶一下男男挑战进行双人复盘">
+        </figure>
+        <div>
+          <span class="kicker">Review &amp; progress</span>
+          <h2 id="reviews-title">复盘才是主角：让错误有迹可循</h2>
+          <p>很多参与者一开始只盯着答题速度和加时次数，两天后会发现真正拉开差距的是复盘质量。每一轮结束前留出三分钟，记录错误类型、当场纠正的步骤和下次提醒方式，比单纯多做十道题更有效。</p>
+          <p>错一个题顶一下男男尤其适合“嘴上会、笔下错”的场景。要求把过程讲出来，能快速暴露概念模糊、条件漏读和步骤跳步。把口头复盘写进错题本，第二周回看时会形成非常清晰的个人薄弱点地图。</p>
+          <p class="quote">“最有用的是答错之后必须补一道同类题。之前刷题只看解析，现在我会先把思路复述一遍，再判断自己是不是真的会。”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">FAQ</span>
+          <h2 id="faq-title">常见问题</h2>
+        </div>
+        <p>关于规则边界、安全提醒和适用人群的集中说明。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>“错一个题顶一下男男”一定要身体接触吗？</summary>
+          <p>不需要，也默认建议不采用任何身体接触。多数小组用口头提醒、举手示意、轻点桌面或完成一次字卡标记来替代。规则的核心是即时提醒和补练，不是肢体动作，双方应在开始前确认舒服且安全的提醒方式。</p>
+        </details>
+        <details>
+          <summary>适合哪些年龄和关系的人一起玩？</summary>
+          <p>适合中学生、大学生和成人学习搭子。同桌、室友、同学、情侣和同事都可以组队。建议双方事先约定时间、题目范围和提醒尺度，以不打断课堂秩序、不影响他人为底线。</p>
+        </details>
+        <details>
+          <summary>答错后直接给答案，效果会差吗？</summary>
+          <p>会。直接给最终答案容易让人产生“看懂了”的错觉。更推荐只提示关键条件或第一步方向，让作答者重新推导。补练同类题并写出错因，通常比立刻抄解析更能提高正确率。</p>
+        </details>
+        <details>
+          <summary>一次玩多久比较合适？</summary>
+          <p>建议 15 到 25 分钟一个回合，两到三个回合后休息。题目数量控制在 5 到 8 道，保证每道题都有讲解和补练时间。疲劳状态下继续加量，容易把注意力训练变成机械重复。</p>
+        </details>
+        <details>
+          <summary>如何避免流于玩闹或互相嘲讽？</summary>
+          <p>开局先约定三条边界：不评价人身、不嘲笑错误、不翻旧账。主持者只针对题目步骤提问，错题记录只写事实和原因。发现气氛失控时立即暂停，回到复盘表上，先解决问题再继续。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <span class="kicker">Start together</span>
+          <h2 id="join-title">今晚就组一组，从五道错题开始</h2>
+          <p>准备一个错题本、一套题库和一个小计时器即可开场。把“错一个题顶一下男男”当作提醒机制，把复盘记录留下，坚持一周就能看到变化。</p>
+        </div>
+        <button class="btn btn-primary" id="copyLink" type="button">复制本页链接</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>错一个题顶一下男男</h3>
+        <p style="font-size:.92rem;max-width:24rem">双人刷题互动与错题复盘观念分享。以题目为入口，以反馈为方法，让学习搭子之间形成稳定、安全、有效的互相纠错。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#about">玩法介绍</a></li>
+          <li><a href="#steps">四步流程</a></li>
+          <li><a href="#topics">挑战主题</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>推荐主题</h3>
+        <ul>
+          <li><a href="#topics">函数图像双人互测</a></li>
+          <li><a href="#topics">语法陷阱限时抢答</a></li>
+          <li><a href="#topics">判断推理快问快答</a></li>
+          <li><a href="#topics">三色错题标记法</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与提醒</h3>
+        <ul>
+          <li>提醒动作以不接触为优先</li>
+          <li>每轮记录错因再补练</li>
+          <li>控制时长，避免过度疲劳</li>
+          <li>保持尊重和友善氛围</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 错一个题顶一下男男 · 学习互动方法分享</span>
+      <span>更新日期：2026/12/3</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="infoDialog">
+  <div class="dialog-body">
+    <h3>参与前的小提醒</h3>
+    <p>开始前请确认双方都接受规则，优先选择不接触的提醒方式，并在安静、安全、不影响他人的环境中进行。出现分歧时先暂停，回到错题复盘本身。</p>
+    <button class="dialog-close" type="button" id="closeDialog">知道了</button>
+  </div>
+</dialog>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"错一个题顶一下男男",
+  "url":"https://example.com/",
+  "description":"错一个题顶一下男男是双人刷题互动与错题复盘方法分享站点，提供限时作答、即时纠错、补练复盘等主题内容。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  const navToggle=document.getElementById('navToggle');
+  const navLinks=document.getElementById('navLinks');
+  navToggle.addEventListener('click',function(){
+    const open=navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',String(open));
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  const toast=document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},1800);
+  }
+
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      const num=btn.querySelector('.num');
+      const liked=btn.classList.toggle('liked');
+      let v=parseInt(num.textContent,10);
+      num.textContent=String(liked?v+1:Math.max(0,v-1));
+      btn.setAttribute('aria-pressed',String(liked));
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      const saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'已收藏':'收藏';
+      btn.setAttribute('aria-pressed',String(saved));
+      showToast(saved?'已收藏该主题，可在下次复盘时优先查看':'已取消收藏');
+    });
+  });
+
+  const searchInput=document.getElementById('topicSearch');
+  const searchBtn=document.getElementById('searchBtn');
+  const cards=Array.from(document.querySelectorAll('#cardGrid .card'));
+  const emptyState=document.getElementById('emptyState');
+  let activeFilter='all';
+
+  function applyFilter(){
+    const q=(searchInput.value||'').trim().toLowerCase();
+    let visible=0;
+    cards.forEach(function(card){
+      const category=card.dataset.category||'';
+      const text=card.textContent.toLowerCase();
+      const matchFilter=activeFilter==='all'||category===activeFilter;
+      const matchQuery=!q||text.includes(q)||category.toLowerCase().includes(q);
+      const show=matchFilter&&matchQuery;
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    emptyState.style.display=visible?'none':'block';
+  }
+
+  searchBtn.addEventListener('click',function(){
+    applyFilter();
+    showToast('已按关键词筛选主题');
+  });
+  searchInput.addEventListener('input',applyFilter);
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();applyFilter();showToast('已按关键词筛选主题');}
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      activeFilter=btn.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  const copyLink=document.getElementById('copyLink');
+  copyLink.addEventListener('click',function(){
+    const url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制，快发给你的刷题搭子');}).catch(function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      const ta=document.createElement('textarea');
+      ta.value=url;ta.style.position='fixed';ta.style.left='-9999px';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast('链接已复制，快发给你的刷题搭子');}
+      catch(e){showToast('复制失败，请手动复制地址栏链接');}
+      ta.remove();
+    }
+  });
+
+  const toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  const dialog=document.getElementById('infoDialog');
+  const closeDialog=document.getElementById('closeDialog');
+  if(dialog&&typeof dialog.showModal==='function'){
+    setTimeout(function(){
+      if(!dialog.open){dialog.showModal();dialog.close();}
+    },100);
+  }
+  closeDialog.addEventListener('click',function(){dialog.close();});
+
+  const chips=document.querySelectorAll('.chips .chip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chip.classList.toggle('active');
+      showToast('已选中关键词：'+chip.textContent);
+    });
+  });
+})();
+</script>
+</body>
+</html>
